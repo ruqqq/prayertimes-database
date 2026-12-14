@@ -1,13 +1,19 @@
 var fs = require('fs');
 var parse = require('csv-parse/lib/sync');
 
-var contents = fs.readFileSync('../sources/tabula_calendar_2026.csv', 'utf8');
+var gregorianyear = Number(process.argv[2] || 2026);
+var hijriYear = Number(process.argv[3] || 1447);
+var inputFile = process.argv[4] || '../sources/tabula_calendar_' + gregorianyear + '.csv';
+
+if (!Number.isInteger(gregorianyear) || !Number.isInteger(hijriYear)) {
+  throw new Error('Usage: node convert_tabula_calendar_to_hijri.js [Gregorian year] [starting Hijri year] [input CSV]');
+}
+
+var contents = fs.readFileSync(inputFile, 'utf8');
 var parsed = parse(contents, {delimiter: ','});
 var output = [];
 
-var hijriYear = 1447;
 var hijriMonths = ["Muharram", "Safar", "Rabiulawal", "Rabiulakhir", "Jamadilawal", "Jamadilakhir", "Rejab", "Syaaban", "Ramadan", "Syawal", "Zulkaedah", "Zulhijjah"];
-var gregorianyear = 2026;
 var gregorianMonthIndex = -1;
 var currentMonthArray = null;
 
