@@ -30,6 +30,7 @@ const KNOWN_BAD = {
     "MY-PLS01-2025": "Subuh 12 hours late on 1 Mar",
     "MY-KDH07-2025": "Maghrib jumps 6 min on 27 Jun and 26 Jul; unverified against JAKIM",
     "MY-SBH06-2026": "Maghrib jumps 8 min on 1 Dec; unverified against JAKIM",
+    "MY-SBH06-2027": "Maghrib jumps 8 min on 1 Dec, as JAKIM publishes it (checked 2026-12-17)",
 };
 
 const zonesV2 = JSON.parse(fs.readFileSync("./data/zones-v2.json").toString());
