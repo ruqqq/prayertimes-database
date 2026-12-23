@@ -783,50 +783,50 @@
         {
             "code": "SGR01",
             "state": "Selangor",
+            "city": "Hulu Selangor"
+        },
+        {
+            "code": "SGR02",
+            "state": "Selangor",
             "city": "Gombak"
         },
         {
-            "code": "SGR01",
+            "code": "SGR03",
             "state": "Selangor",
             "city": "Petaling"
         },
         {
-            "code": "SGR01",
-            "state": "Selangor",
-            "city": "Sepang"
-        },
-        {
-            "code": "SGR01",
-            "state": "Selangor",
-            "city": "Hulu Langat"
-        },
-        {
-            "code": "SGR01",
-            "state": "Selangor",
-            "city": "Hulu Selangor"
-        },
-        {
-            "code": "SGR01",
+            "code": "SGR03",
             "state": "Selangor",
             "city": "S.Alam"
         },
         {
-            "code": "SGR02",
+            "code": "SGR04",
             "state": "Selangor",
-            "city": "Kuala Selangor"
+            "city": "Hulu Langat"
         },
         {
-            "code": "SGR02",
+            "code": "SGR05",
+            "state": "Selangor",
+            "city": "Sepang"
+        },
+        {
+            "code": "SGR06",
             "state": "Selangor",
             "city": "Sabak Bernam"
         },
         {
-            "code": "SGR03",
+            "code": "SGR07",
+            "state": "Selangor",
+            "city": "Kuala Selangor"
+        },
+        {
+            "code": "SGR08",
             "state": "Selangor",
             "city": "Klang"
         },
         {
-            "code": "SGR03",
+            "code": "SGR09",
             "state": "Selangor",
             "city": "Kuala Langat"
         }

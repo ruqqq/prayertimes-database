@@ -4,13 +4,17 @@
 // Two official sources, because neither is complete on its own:
 //   1. The printed Taqwim PDF (e.g. "TAQWIM 2026 ©PDI2025.pdf", linked from
 //      https://www.mora.gov.bn/SitePages/WaktuSembahyang.aspx). This is the
-//      authority. pdftotext (poppler) reads almost every day; a handful of rows
-//      next to the month labels break across lines and are not recovered.
+//      authority. pdftotext (poppler) breaks a few rows next to the month
+//      labels across lines; the two shapes seen so far are recovered below.
+//      The 2027 one is at
+//      https://www.mora.gov.bn/wp-content/uploads/2026/12/Taqwim-2027.pdf
 //   2. The "Waktu Sembahyang" SharePoint list behind the same page. It is typed
 //      in by hand: in 2026 it had malformed times ("741", "7..52"), times in the
 //      wrong half of the day, and dates entered twice with different values.
 //      It only fills the days the PDF does not yield, and only when it holds a
-//      single readable row for that day.
+//      single readable row for that day. It has answered 404 since the site
+//      moved off SharePoint (seen 2026-12-23); without it the PDF must yield
+//      every day.
 // Every disagreement and every day taken from the list is printed; the
 // validator then checks the result (order, ranges, day-to-day steps).
 //
@@ -79,18 +83,27 @@ function readPdf(year, pdfPath) {
   if (blocks.length !== 12) throw new Error('Expected 12 month blocks in the PDF, found ' + blocks.length);
 
   var row = /(?<![\d.])(\d{1,2})\s+(?:Isnin|Selasa|Rabu|Khamis|Jumaat|Sabtu|Ahad)\s+(?:\d{1,2}\s+)?((?:\d{1,2}\.\d{2}\s+){7}\d{1,2}\.\d{2})/g;
+  // Broken rows, used only for days `row` does not find. The weekday printed on
+  // another line ("16   15 4.38 ..."): both day numbers must be there, so a lone
+  // hijri day is never taken for the date.
+  var noWeekday = /(?<![\d.])(\d{1,2})\s+\d{1,2}\s+((?:\d{1,2}\.\d{2}\s+){7}\d{1,2}\.\d{2})/g;
+  // The last four times pushed to a later line. Only label letters may sit in
+  // between; the next row would start with its date, which is not a time.
+  var split = /(?<![\d.])(\d{1,2})\s+(?:Isnin|Selasa|Rabu|Khamis|Jumaat|Sabtu|Ahad)\s+(?:\d{1,2}\s+)?((?:\d{1,2}\.\d{2}\s+){4}[^\d]*(?:\d{1,2}\.\d{2}\s+){3}\d{1,2}\.\d{2})/g;
   var days = {};
   blocks.forEach(function (block, i) {
     var month = i + 1;
-    var match;
-    while ((match = row.exec(block))) {
-      var date = parseInt(match[1], 10);
-      if (date > daysInMonth(year, month)) continue;
-      var all = match[2].trim().split(/\s+/);
-      // Drop Imsak (0) and Doha (3).
-      var minutes = readTimes([all[1], all[2], all[4], all[5], all[6], all[7]]);
-      if (minutes) days[key(year, month, date)] = minutes;
-    }
+    [row, noWeekday, split].forEach(function (pattern) {
+      var match;
+      while ((match = pattern.exec(block))) {
+        var date = parseInt(match[1], 10);
+        if (date > daysInMonth(year, month) || days[key(year, month, date)]) continue;
+        var all = match[2].match(/\d{1,2}\.\d{2}/g);
+        // Drop Imsak (0) and Doha (3).
+        var minutes = readTimes([all[1], all[2], all[4], all[5], all[6], all[7]]);
+        if (minutes) days[key(year, month, date)] = minutes;
+      }
+    });
   });
   return days;
 }
@@ -137,7 +150,12 @@ async function main() {
   if (!year || !pdfPath) throw new Error('Usage: node extract_kheu.js <year> <path-to-taqwim.pdf>');
 
   var pdf = readPdf(year, pdfPath);
-  var list = await readList(year);
+  var list = {};
+  try {
+    list = await readList(year);
+  } catch (e) {
+    console.warn('No SharePoint list to check against: ' + (e.message || e));
+  }
   var chosen = {};
   var problems = [];
 
