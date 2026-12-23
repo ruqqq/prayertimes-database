@@ -6,6 +6,17 @@ const currentYear = new Date().getFullYear();
 // not expected to exist for them.
 const FIRST_YEAR = { BN: 2026 };
 
+// Zones that start later than the rest of their country: Selangor went from
+// three zones to nine districts on 1 Jan 2027.
+const ZONE_FIRST_YEAR = {
+    "MY-SGR04": 2027,
+    "MY-SGR05": 2027,
+    "MY-SGR06": 2027,
+    "MY-SGR07": 2027,
+    "MY-SGR08": 2027,
+    "MY-SGR09": 2027,
+};
+
 // Local-time window (minutes after midnight, UTC+8) each of the six times must
 // fall in, across Singapore, Malaysia (Perlis to Sabah) and Brunei.
 const WINDOWS = [
@@ -70,6 +81,7 @@ describe.each([
         state.forEach(zone => {
             if (k === "Denpasar") return;
             if (FIRST_YEAR[zone.country] && year < FIRST_YEAR[zone.country]) return;
+            if (year < ZONE_FIRST_YEAR[`${zone.country}-${zone.code}`]) return;
 
             describe(`${k} ${zone.code}`, () => {
                 const data = getPrayerTimes(zone.country, zone.code, year);

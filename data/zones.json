@@ -1439,21 +1439,21 @@
         {
             "code": "SGR01",
             "state": "Selangor",
-            "city": "Gombak",
-            "lat": 3.253502,
-            "lng": 101.653326,
-            "timezone": "Asia/Kuala_Lumpur"
-        },
-        {
-            "code": "SGR01",
-            "state": "Selangor",
             "city": "Hulu Selangor",
             "lat": 3.560105,
             "lng": 101.658312,
             "timezone": "Asia/Kuala_Lumpur"
         },
         {
-            "code": "SGR01",
+            "code": "SGR02",
+            "state": "Selangor",
+            "city": "Gombak",
+            "lat": 3.253502,
+            "lng": 101.653326,
+            "timezone": "Asia/Kuala_Lumpur"
+        },
+        {
+            "code": "SGR02",
             "state": "Selangor",
             "city": "Rawang",
             "lat": 3.320482,
@@ -1461,23 +1461,7 @@
             "timezone": "Asia/Kuala_Lumpur"
         },
         {
-            "code": "SGR01",
-            "state": "Selangor",
-            "city": "Hulu Langat",
-            "lat": 3.113117,
-            "lng": 101.815673,
-            "timezone": "Asia/Kuala_Lumpur"
-        },
-        {
-            "code": "SGR01",
-            "state": "Selangor",
-            "city": "Sepang",
-            "lat": 2.691369,
-            "lng": 101.750527,
-            "timezone": "Asia/Kuala_Lumpur"
-        },
-        {
-            "code": "SGR01",
+            "code": "SGR03",
             "state": "Selangor",
             "city": "Petaling Jaya",
             "lat": 3.184624,
@@ -1485,7 +1469,7 @@
             "timezone": "Asia/Kuala_Lumpur"
         },
         {
-            "code": "SGR01",
+            "code": "SGR03",
             "state": "Selangor",
             "city": "Shah Alam",
             "lat": 3.073281,
@@ -1493,7 +1477,23 @@
             "timezone": "Asia/Kuala_Lumpur"
         },
         {
-            "code": "SGR02",
+            "code": "SGR04",
+            "state": "Selangor",
+            "city": "Hulu Langat",
+            "lat": 3.113117,
+            "lng": 101.815673,
+            "timezone": "Asia/Kuala_Lumpur"
+        },
+        {
+            "code": "SGR05",
+            "state": "Selangor",
+            "city": "Sepang",
+            "lat": 2.691369,
+            "lng": 101.750527,
+            "timezone": "Asia/Kuala_Lumpur"
+        },
+        {
+            "code": "SGR06",
             "state": "Selangor",
             "city": "Sabak Bernam",
             "lat": 3.678777,
@@ -1501,7 +1501,7 @@
             "timezone": "Asia/Kuala_Lumpur"
         },
         {
-            "code": "SGR02",
+            "code": "SGR07",
             "state": "Selangor",
             "city": "Kuala Selangor",
             "lat": 3.340184,
@@ -1509,7 +1509,7 @@
             "timezone": "Asia/Kuala_Lumpur"
         },
         {
-            "code": "SGR03",
+            "code": "SGR08",
             "state": "Selangor",
             "city": "Klang",
             "lat": 3.044917,
@@ -1517,7 +1517,7 @@
             "timezone": "Asia/Kuala_Lumpur"
         },
         {
-            "code": "SGR03",
+            "code": "SGR09",
             "state": "Selangor",
             "city": "Kuala Langat",
             "lat": 2.803828,
