@@ -3,6 +3,29 @@ const cheerio = require('cheerio');
 const moment = require('moment');
 const fs = require('fs');
 
+// Selangor has nine district zones from 1 Jan 2027 instead of three. e-Solat
+// serves their times but its zone dropdown still lists the old three (seen
+// 2026-12-23), so they are named here. JAKIM does not say which code is which
+// district: each was matched to the Selangor Mufti's 2027 district timetable
+// (https://www.muftiselangor.gov.my/takwim-solat/), which is identical to
+// exactly one code on every day of the year.
+const SELANGOR_DISTRICTS = {
+  SGR01: ['Hulu Selangor'],
+  SGR02: ['Gombak'],
+  SGR03: ['Petaling', 'S.Alam'],
+  SGR04: ['Hulu Langat'],
+  SGR05: ['Sepang'],
+  SGR06: ['Sabak Bernam'],
+  SGR07: ['Kuala Selangor'],
+  SGR08: ['Klang'],
+  SGR09: ['Kuala Langat'],
+};
+
+// SGR04 to SGR09 have no times before 2027.
+function hasYear(code, year) {
+  return year >= 2027 || !/^SGR0[4-9]$/.test(code);
+}
+
 async function fetchZones() {
   const body = await request('https://www.e-solat.gov.my/index.php?siteId=24&pageId=24');
   const $ = cheerio.load(body);
@@ -39,6 +62,11 @@ async function fetchZones() {
     });
   });
 
+  if (zones.Selangor && !zones.Selangor.some(zone => zone.code === 'SGR09')) {
+    zones.Selangor = [].concat(...Object.keys(SELANGOR_DISTRICTS).map(code =>
+      SELANGOR_DISTRICTS[code].map(city => ({ code, state: 'Selangor', city }))));
+  }
+
   fs.writeFile('../sources/jakim_esolat_states.json', JSON.stringify(states, null, 4), (err) => {
     // throws an error, you could also catch it here
     if (err) throw err;
@@ -68,7 +96,7 @@ function getPrayertimes(year, force) {
 
     for (let state in zonesJSON) {
       for (let cityData of zonesJSON[state]) {
-        if (fetchedCodes.indexOf(cityData.code) > -1) {
+        if (fetchedCodes.indexOf(cityData.code) > -1 || !hasYear(cityData.code, year)) {
           continue;
         }
 
@@ -160,7 +188,7 @@ function publishToData(year) {
 
     for (let state in zonesJSON) {
       for (let cityData of zonesJSON[state]) {
-        if (fetchedCodes.indexOf(cityData.code) > -1) {
+        if (fetchedCodes.indexOf(cityData.code) > -1 || !hasYear(cityData.code, year)) {
           continue;
         }
 
