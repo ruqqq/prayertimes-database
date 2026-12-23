@@ -40,7 +40,7 @@ const KNOWN_BAD = {
     "MY-NGS02-2025": "Asar, Maghrib and Isyak 12 hours early, 12 Oct to 23 Nov",
     "MY-PLS01-2025": "Subuh 12 hours late on 1 Mar",
     "MY-KDH07-2025": "Maghrib jumps 6 min on 27 Jun and 26 Jul; unverified against JAKIM",
-    "MY-SBH06-2026": "Maghrib jumps 8 min on 1 Dec; unverified against JAKIM",
+    "MY-SBH06-2026": "Maghrib jumps 8 min on 1 Dec, as JAKIM publishes it (checked 2026-12-24)",
     "MY-SBH06-2027": "Maghrib jumps 8 min on 1 Dec, as JAKIM publishes it (checked 2026-12-17)",
 };
 
