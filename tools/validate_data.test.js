@@ -6,6 +6,17 @@ const currentYear = new Date().getFullYear();
 // not expected to exist for them.
 const FIRST_YEAR = { BN: 2026 };
 
+// Zones that start later than the rest of their country: Selangor went from
+// three zones to nine districts on 1 Jan 2027.
+const ZONE_FIRST_YEAR = {
+    "MY-SGR04": 2027,
+    "MY-SGR05": 2027,
+    "MY-SGR06": 2027,
+    "MY-SGR07": 2027,
+    "MY-SGR08": 2027,
+    "MY-SGR09": 2027,
+};
+
 // Local-time window (minutes after midnight, UTC+8) each of the six times must
 // fall in, across Singapore, Malaysia (Perlis to Sabah) and Brunei.
 const WINDOWS = [
@@ -34,6 +45,7 @@ const KNOWN_BAD = {
 };
 
 const zonesV2 = JSON.parse(fs.readFileSync("./data/zones-v2.json").toString());
+const zonesV3 = JSON.parse(fs.readFileSync("./data/zones-v3.json").toString());
 const legacyZones = JSON.parse(fs.readFileSync("./data/zones.json").toString());
 
 describe("zones", () => {
@@ -59,17 +71,35 @@ describe("zones", () => {
         }
         expect(legacyZones).toEqual(expected);
     });
+
+    // Installed apps look a saved zone up by city and code together, so these
+    // pairs must stay in the files they read.
+    it("zones-v2 keeps Selangor on its three old codes", () => {
+        const codes = new Set(zonesV2.Selangor.map(zone => zone.code));
+        expect([...codes].sort()).toEqual(["SGR01", "SGR02", "SGR03"]);
+    });
+
+    // Apps moving from v2 to v3 carry a saved zone over by its city.
+    it("zones-v3 is zones-v2 with only Selangor's codes changed", () => {
+        const withoutCode = zones => zones.map(({ code, ...rest }) => rest)
+            .sort((a, b) => a.city.localeCompare(b.city));
+        expect(withoutCode(zonesV3.Selangor)).toEqual(withoutCode(zonesV2.Selangor));
+        expect(Object.assign({}, zonesV3, { Selangor: null }))
+            .toEqual(Object.assign({}, zonesV2, { Selangor: null }));
+    });
 });
 
 describe.each([
   [currentYear],
   [currentYear-1],
 ])('Validate data', (year) => {
-    for (let k of Object.keys(zonesV2)) {
-        const state = zonesV2[k];
+    // v3 has every code v2 has, plus Selangor's new districts.
+    for (let k of Object.keys(zonesV3)) {
+        const state = zonesV3[k];
         state.forEach(zone => {
             if (k === "Denpasar") return;
             if (FIRST_YEAR[zone.country] && year < FIRST_YEAR[zone.country]) return;
+            if (year < ZONE_FIRST_YEAR[`${zone.country}-${zone.code}`]) return;
 
             describe(`${k} ${zone.code}`, () => {
                 const data = getPrayerTimes(zone.country, zone.code, year);
